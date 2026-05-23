@@ -1,0 +1,89 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: #f8fafc;
+}
+
+/* ── App shell ── */
+.app-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-brand { display: flex; align-items: center; gap: .6rem; }
+.nav-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; }
+.nav-links { display: flex; gap: .5rem; }
+.nav-link {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .45rem 1rem; border-radius: 6px;
+  text-decoration: none; color: #64748b;
+  font-size: .9rem; font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.nav-link:hover { background: #f1f5f9; color: #1e293b; }
+.nav-link.active { background: #eef2ff; color: #6366f1; }
+
+.app-main {
+  flex: 1; padding: 1.5rem 2rem;
+  max-width: 1400px; width: 100%; margin: 0 auto;
+}
+
+/* ── Page layout ── */
+.page-title { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin: 0 0 1.25rem; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.header-actions { display: flex; gap: .75rem; }
+
+/* ── Filter card ── */
+.filter-card { margin-bottom: 1.25rem; }
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.filter-item { display: flex; flex-direction: column; gap: .3rem; }
+.filter-item--wide { grid-column: span 2; }
+.filter-label {
+  font-size: .8rem; font-weight: 600; color: #64748b;
+  text-transform: uppercase; letter-spacing: .03em;
+}
+.filter-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.daterange-pair { display: flex; align-items: center; gap: .5rem; }
+.daterange-sep { font-size: .85rem; color: #94a3b8; white-space: nowrap; }
+
+/* ── Table ── */
+.table-wrapper { position: relative; }
+.table-empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 2.5rem; color: #94a3b8; gap: .5rem;
+}
+.table-actions { display: flex; gap: .4rem; }
+.stars { display: flex; gap: 2px; }
+.star-filled { color: #f59e0b; }
+.star-empty { color: #d1d5db; }
+
+/* ── Booking detail dialog ── */
+.detail-grid { display: flex; flex-direction: column; gap: .75rem; padding: .5rem 0; }
+.detail-row { display: flex; gap: 1rem; align-items: flex-start; }
+.detail-key { font-weight: 600; color: #64748b; min-width: 90px; font-size: .875rem; }
+
+/* ── Create booking form ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: .5rem; }
+.form-field { display: flex; flex-direction: column; gap: .35rem; }
+.form-field label { font-size: .85rem; font-weight: 600; color: #64748b; }
+.form-field--full { grid-column: span 2; }
+
+.w-full { width: 100%; }
+.flex-1 { flex: 1; }
