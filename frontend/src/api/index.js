@@ -6,15 +6,14 @@ const api = axios.create({
   timeout: 15000, // 15s timeout to handle slow DB queries gracefully
 });
 
-// ─── Users ────────────────────────────────────────────────────────────────────
-
+// ─── Users ─
 export const fetchUsers = (params) => api.get('/users/getUserList', { params });
 
-// ─── Hotels ───────────────────────────────────────────────────────────────────
+// ─── Hotels ─
 
 export const fetchHotels = (params) => api.get('/hotels/getHotelList', { params });
 
-// ─── Bookings ─────────────────────────────────────────────────────────────────
+// ─── Bookings ─
 
 export const fetchBookings = (params) => api.get('/bookings/getBookings', { params });
 
@@ -42,7 +41,7 @@ export const createBooking = (data) => api.post('/bookings/createBooking', data)
 export const cancelBooking = (bookingId) => api.post(`/bookings/${bookingId}/cancel`);
 export const fetchBookedUsers = () => api.get('/bookings/getBookedUsers');
 
-// ─── Reference Data ───────────────────────────────────────────────────────────
+// ─── Reference Data ───
 
 export const fetchStates = () => api.get('/state');
 export const fetchCities = (state) => api.get('/city', { params: state ? { state } : {} });
