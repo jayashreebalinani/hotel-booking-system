@@ -1,16 +1,28 @@
 # Hotel Booking Management System
 
-A full-stack Hotel Booking Management System with a Node.js/Express/MongoDB backend and a Vue 3 + PrimeVue frontend.
+A full-stack hotel booking admin panel built with **Node.js + Express + MongoDB** on the backend and **React + PrimeReact** on the frontend.
+
+---
+
+## Table of Contents
+
+- [Prerequisites](#prerequisites)
+- [Project Structure](#project-structure)
+- [Quick Start](#quick-start)
+- [Environment Variables](#environment-variables)
+- [Database Seed](#database-seed)
+- [API Documentation](#api-documentation)
+- [Frontend Overview](#frontend-overview)
 
 ---
 
 ## Prerequisites
 
-| Tool    | Minimum Version                                |
-| ------- | ---------------------------------------------- |
-| Node.js | 18.x                                           |
-| npm     | 9.x                                            |
-| MongoDB | 6.x (local) or MongoDB Atlas connection string |
+| Tool    | Minimum Version                                      |
+| ------- | ---------------------------------------------------- |
+| Node.js | 18.x                                                 |
+| npm     | 9.x                                                  |
+| MongoDB | 6.x local **or** a [MongoDB Atlas](https://www.mongodb.com/atlas) connection string |
 
 ---
 
@@ -18,32 +30,62 @@ A full-stack Hotel Booking Management System with a Node.js/Express/MongoDB back
 
 ```
 hotel-booking-system/
-├── backend/          # Node.js + Express REST API
-│   ├── seed/         # Database seed script
+├── backend/
+│   ├── seed/
+│   │   └── seed.js               # Database seed script
 │   ├── src/
 │   │   ├── controllers/
+│   │   │   ├── bookingController.js
+│   │   │   ├── hotelController.js
+│   │   │   ├── userController.js
+│   │   │   ├── stateController.js
+│   │   │   └── cityController.js
 │   │   ├── middleware/
+│   │   │   └── errorHandler.js
 │   │   ├── models/
+│   │   │   ├── Booking.js
+│   │   │   ├── Hotel.js
+│   │   │   ├── User.js
+│   │   │   ├── State.js
+│   │   │   └── City.js
 │   │   └── routes/
+│   │       ├── bookings.js
+│   │       ├── hotels.js
+│   │       ├── users.js
+│   │       ├── states.js
+│   │       └── cities.js
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
-└── frontend/         # Vue 3 + PrimeVue SPA
+└── frontend/
     ├── src/
-    │   ├── api/      # Axios API layer
-    │   ├── components/ # ReusableTable, ReusableFilter
-    │   ├── router/
-    │   └── views/    # UsersView, HotelsView, BookingsView
+    │   ├── api/                  # Centralised Axios API layer
+    │   ├── components/
+    │   │   ├── ReusableTable.jsx
+    │   │   └── ReusableFilter.jsx
+    │   ├── pages/
+    │   │   ├── UsersPage.jsx
+    │   │   ├── HotelsPage.jsx
+    │   │   └── BookingsPage.jsx
+    │   ├── App.jsx
+    │   └── main.jsx
     ├── index.html
     ├── package.json
-    └── vite.config.js
+    └── vite.config.js            # Proxies /api → http://localhost:4000
 ```
 
 ---
 
-## Setup & Running
+## Quick Start
 
-### 1. Backend
+### 1. Clone the repository
+
+```bash
+git clone <repo-url>
+cd hotel-booking-system
+```
+
+### 2. Backend setup
 
 ```bash
 cd backend
@@ -51,19 +93,21 @@ cd backend
 # Install dependencies
 npm install
 
-# Copy environment file and configure
+# Create your local environment file
 cp .env.example .env
-# Edit .env and set MONGODB_URI if using Atlas or a non-default local port
+# Edit .env if you need a different port or a MongoDB Atlas URI
 
 # Seed the database (states, cities, hotels, users, bookings)
 npm run seed
 
-# Start dev server with hot reload
+# Start the development server (nodemon, auto-restart on changes)
 npm run dev
-# → API available at http://localhost:4000
+# API is now available at http://localhost:4000
 ```
 
-### 2. Frontend
+### 3. Frontend setup
+
+Open a **new terminal tab**:
 
 ```bash
 cd frontend
@@ -71,9 +115,10 @@ cd frontend
 # Install dependencies
 npm install
 
-# Start dev server (Vite proxies /api/* to localhost:4000 automatically)
+# Start the Vite dev server
+# Vite automatically proxies /api/* requests to http://localhost:4000
 npm run dev
-# → App available at http://localhost:3000
+# App is now available at http://localhost:3000
 ```
 
 Open **http://localhost:3000** in your browser.
@@ -82,46 +127,90 @@ Open **http://localhost:3000** in your browser.
 
 ## Environment Variables
 
-Create `backend/.env` from the example:
+Copy `backend/.env.example` to `backend/.env` and adjust as needed.
 
-```env
-PORT=5000                                      # Port the API listens on
-MONGODB_URI=mongodb://localhost:27017/hotel_booking  # MongoDB connection string
-NODE_ENV=development                           # development | production
+| Variable      | Default                                        | Description                          |
+| ------------- | ---------------------------------------------- | ------------------------------------ |
+| `PORT`        | `4000`                                         | Port the Express API listens on      |
+| `MONGODB_URI` | `mongodb://localhost:27017/hotel_booking`       | MongoDB connection string            |
+| `NODE_ENV`    | `development`                                  | `development` or `production`        |
+
+> **Atlas example:** `MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/hotel_booking?retryWrites=true&w=majority`
+
+---
+
+## Database Seed
+
+The seed script wipes all existing data and inserts fresh sample records.
+
+```bash
+cd backend
+npm run seed
 ```
+
+Inserted data:
+
+| Collection | Count | Notes                                     |
+| ---------- | ----- | ----------------------------------------- |
+| States     | 8     | MH, DL, KA, TN, RJ, GA, GJ, KL           |
+| Cities     | 16    | 2 cities per state                        |
+| Users      | 10    | Sample guests with Indian names & numbers |
+| Hotels     | 12    | 3–5 star; one inactive (to test filter)   |
+| Bookings   | 12    | Mix of Confirmed, Cancelled, Completed    |
+
+> Re-running the seed script **clears all existing data** before inserting new records.
 
 ---
 
 ## API Documentation
 
-Base URL: `http://localhost:4000/api`
+**Base URL:** `http://localhost:4000/api`
+
+All successful responses follow this envelope:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "pagination": { "total": 50, "page": 1, "limit": 10, "totalPages": 5 }
+}
+```
+
+Error responses:
+
+```json
+{ "success": false, "message": "Human-readable error description" }
+```
+
+---
 
 ### Users
 
 #### `GET /api/users/getUserList`
 
-Fetch paginated and searchable users.
+Returns a paginated, searchable list of users.
 
-| Query Param | Type      | Default   | Description                 |
-| ----------- | --------- | --------- | --------------------------- |
-| `page`      | number    | 1         | Page number                 |
-| `limit`     | number    | 10        | Records per page (max 100)  |
-| `search`    | string    | —         | Searches name, email, phone |
-| `sortBy`    | string    | createdAt | Field to sort by            |
-| `sortOrder` | asc\|desc | desc      | Sort direction              |
+| Query Param | Type        | Default     | Description                          |
+| ----------- | ----------- | ----------- | ------------------------------------ |
+| `page`      | `number`    | `1`         | Page number                          |
+| `limit`     | `number`    | `10`        | Records per page (max 100)           |
+| `search`    | `string`    | —           | Case-insensitive search across `name`, `email`, `phone` |
+| `sortBy`    | `string`    | `createdAt` | Field to sort by                     |
+| `sortOrder` | `asc\|desc` | `desc`      | Sort direction                       |
 
-**Response:**
+**Sample response:**
 
 ```json
 {
   "success": true,
   "data": [
     {
-      "_id": "...",
+      "_id": "665f1a2b3c4d5e6f7a8b9c0d",
       "name": "Arjun Sharma",
-      "email": "...",
-      "phone": "...",
-      "createdAt": "..."
+      "email": "arjun.sharma@example.com",
+      "phone": "+91-9876543210",
+      "address": "12 MG Road, Mumbai",
+      "createdAt": "2024-06-01T08:30:00.000Z"
     }
   ],
   "pagination": { "total": 10, "page": 1, "limit": 10, "totalPages": 1 }
@@ -134,19 +223,42 @@ Fetch paginated and searchable users.
 
 #### `GET /api/hotels/getHotelList`
 
-Fetch paginated and filtered hotels.
+Returns a paginated, filterable list of hotels.
 
-| Query Param | Type        | Default   | Description                 |
-| ----------- | ----------- | --------- | --------------------------- |
-| `page`      | number      | 1         | Page number                 |
-| `limit`     | number      | 10        | Records per page            |
-| `search`    | string      | —         | Hotel name search           |
-| `state`     | string      | —         | Filter by state             |
-| `city`      | string      | —         | Filter by city              |
-| `rating`    | number      | —         | Filter by star rating (1–5) |
-| `isActive`  | true\|false | —         | Filter by active status     |
-| `sortBy`    | string      | createdAt | Sort field                  |
-| `sortOrder` | asc\|desc   | desc      | Sort direction              |
+| Query Param | Type        | Default     | Description                          |
+| ----------- | ----------- | ----------- | ------------------------------------ |
+| `page`      | `number`    | `1`         | Page number                          |
+| `limit`     | `number`    | `10`        | Records per page (max 100)           |
+| `search`    | `string`    | —           | Hotel name search (partial match)    |
+| `state`     | `string`    | —           | Filter by state name                 |
+| `city`      | `string`    | —           | Filter by city name                  |
+| `rating`    | `number`    | —           | Exact star rating (1–5)              |
+| `isActive`  | `true\|false` | —         | Filter by active/inactive status     |
+| `sortBy`    | `string`    | `createdAt` | Sort field                           |
+| `sortOrder` | `asc\|desc` | `desc`      | Sort direction                       |
+
+**Sample response:**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "665f1a2b3c4d5e6f7a8b9c01",
+      "name": "The Taj Mahal Palace",
+      "location": "Apollo Bunder, Colaba",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "country": "India",
+      "rating": 5,
+      "amenities": ["WiFi", "Pool", "Spa", "Gym", "Restaurant"],
+      "pricePerNight": 25000,
+      "isActive": true
+    }
+  ],
+  "pagination": { "total": 12, "page": 1, "limit": 10, "totalPages": 2 }
+}
+```
 
 ---
 
@@ -154,58 +266,127 @@ Fetch paginated and filtered hotels.
 
 #### `GET /api/bookings/getBookings`
 
-Fetch paginated bookings with populated user and hotel data. Pass `download=true` to receive an Excel file.
+Returns a paginated list of bookings with populated user and hotel details.
+Pass `download=true` to receive the entire filtered result set as an Excel (`.xlsx`) file.
 
-| Query Param   | Type      | Description                           |
-| ------------- | --------- | ------------------------------------- |
-| `page`        | number    | Page number                           |
-| `limit`       | number    | Records per page                      |
-| `userId`      | string    | Filter by user ID                     |
-| `hotelId`     | string    | Filter by hotel ID                    |
-| `status`      | 0\|1\|2   | 0=Confirmed, 1=Cancelled, 2=Completed |
-| `checkInFrom` | ISO date  | Date range start                      |
-| `checkInTo`   | ISO date  | Date range end                        |
-| `sortBy`      | string    | Sort field                            |
-| `sortOrder`   | asc\|desc | Sort direction                        |
-| `download`    | true      | Returns Excel binary stream           |
+| Query Param   | Type        | Default     | Description                                      |
+| ------------- | ----------- | ----------- | ------------------------------------------------ |
+| `page`        | `number`    | `1`         | Page number                                      |
+| `limit`       | `number`    | `10`        | Records per page (max 100)                       |
+| `userId`      | `string`    | —           | Filter by user `_id`                             |
+| `hotelId`     | `string`    | —           | Filter by hotel `_id`                            |
+| `status`      | `0\|1\|2`   | —           | `0` = Confirmed, `1` = Cancelled, `2` = Completed |
+| `checkInFrom` | ISO 8601    | —           | Check-in date range start (inclusive)            |
+| `checkInTo`   | ISO 8601    | —           | Check-in date range end (inclusive)              |
+| `sortBy`      | `string`    | `createdAt` | Sort field                                       |
+| `sortOrder`   | `asc\|desc` | `desc`      | Sort direction                                   |
+| `download`    | `true`      | —           | Streams an Excel file instead of JSON            |
 
-#### `POST /api/bookings/createBooking`
-
-Create a new booking.
-
-**Request Body:**
+**Sample response (JSON):**
 
 ```json
 {
-  "userId": "<ObjectId>",
-  "hotelId": "<ObjectId>",
-  "checkinDate": "2026-06-15",
-  "guestCount": 2,
-  "requirements": "Sea view room"
+  "success": true,
+  "data": [
+    {
+      "_id": "665f1a2b3c4d5e6f7a8b9c10",
+      "userId": {
+        "_id": "665f1a2b3c4d5e6f7a8b9c0d",
+        "name": "Arjun Sharma",
+        "email": "arjun.sharma@example.com",
+        "phone": "+91-9876543210"
+      },
+      "hotelId": {
+        "_id": "665f1a2b3c4d5e6f7a8b9c01",
+        "name": "The Taj Mahal Palace",
+        "city": "Mumbai",
+        "state": "Maharashtra"
+      },
+      "checkInDate": "2026-06-15T00:00:00.000Z",
+      "numberOfGuests": 2,
+      "status": 0,
+      "specialRequests": "Sea view room please",
+      "bookingDate": "2026-05-20T10:00:00.000Z"
+    }
+  ],
+  "pagination": { "total": 12, "page": 1, "limit": 10, "totalPages": 2 }
 }
 ```
 
-**Business Rules Enforced:**
+---
 
-- `checkinDate` cannot be in the past.
-- If current server time is **after 9 PM**, bookings for **tomorrow** are rejected.
-- A user cannot have two active bookings at the same hotel on the same check-in date.
-- New bookings are always created with status **CONFIRMED (0)**.
+#### `POST /api/bookings/createBooking`
 
-**Status codes:**
-| Value | Meaning |
-|-------|---------|
-| 0 | CONFIRMED |
-| 1 | CANCELLED |
-| 2 | COMPLETED |
+Creates a new booking.
+
+**Request body:**
+
+```json
+{
+  "userId": "665f1a2b3c4d5e6f7a8b9c0d",
+  "hotelId": "665f1a2b3c4d5e6f7a8b9c01",
+  "checkinDate": "2026-06-20",
+  "guestCount": 2,
+  "requirements": "Late check-in please"
+}
+```
+
+| Field          | Type     | Required | Description                         |
+| -------------- | -------- | -------- | ----------------------------------- |
+| `userId`       | ObjectId | Yes      | Must reference an existing user     |
+| `hotelId`      | ObjectId | Yes      | Must reference an active hotel      |
+| `checkinDate`  | string   | Yes      | ISO date string (e.g. `2026-06-20`) |
+| `guestCount`   | number   | Yes      | Minimum 1                           |
+| `requirements` | string   | No       | Special requests / notes            |
+
+**Business rules enforced:**
+
+| Rule | HTTP Status | Error message |
+| ---- | ----------- | ------------- |
+| `checkinDate` is in the past | `400` | `Check-in date cannot be in the past` |
+| Current server time > 9 PM and `checkinDate` is tomorrow | `400` | `Bookings for the next day are not allowed after 9 PM` |
+| Same user + hotel + date already has an active booking | `409` | `You already have an active booking at this hotel for the selected date` |
+| Hotel is inactive | `400` | `Hotel is not active` |
+
+**Success response (`201`):**
+
+```json
+{
+  "success": true,
+  "message": "Booking created successfully",
+  "data": { ...populatedBookingObject }
+}
+```
+
+---
 
 #### `POST /api/bookings/:bookingId/cancel`
 
-Cancel an existing confirmed booking.
+Cancels an existing confirmed booking. Only bookings with status `0` (Confirmed) can be cancelled.
+
+| Scenario | HTTP Status | Message |
+| -------- | ----------- | ------- |
+| Booking not found | `404` | `Booking not found` |
+| Already cancelled | `400` | `Booking is already cancelled` |
+| Already completed | `400` | `Completed bookings cannot be cancelled` |
+| Success | `200` | `Booking cancelled successfully` |
+
+---
 
 #### `GET /api/bookings/getBookedUsers`
 
-Returns only users who have at least one booking (used by filter dropdowns).
+Returns the list of users who have at least one booking. Used to populate the Guest filter dropdown on the Bookings screen.
+
+**Sample response:**
+
+```json
+{
+  "success": true,
+  "data": [
+    { "_id": "665f...", "name": "Arjun Sharma", "email": "arjun.sharma@example.com" }
+  ]
+}
+```
 
 ---
 
@@ -215,49 +396,72 @@ Returns only users who have at least one booking (used by filter dropdowns).
 
 Returns all states sorted alphabetically.
 
+```json
+{
+  "success": true,
+  "data": [
+    { "_id": "...", "name": "Delhi", "code": "DL" },
+    { "_id": "...", "name": "Goa",   "code": "GA" }
+  ]
+}
+```
+
 #### `GET /api/city?state=Maharashtra`
 
-Returns cities, optionally filtered by state name (used for cascading city dropdown).
+Returns cities. Pass `state` query param to filter by state (used for cascading city dropdown).
+
+```json
+{
+  "success": true,
+  "data": [
+    { "_id": "...", "name": "Mumbai",  "state": "Maharashtra" },
+    { "_id": "...", "name": "Pune",    "state": "Maharashtra" },
+    { "_id": "...", "name": "Nagpur",  "state": "Maharashtra" }
+  ]
+}
+```
 
 ---
 
-## Frontend Features
+### Booking Status Reference
+
+| Value | Constant    | Meaning                              |
+| ----- | ----------- | ------------------------------------ |
+| `0`   | `CONFIRMED` | Booking is active and confirmed      |
+| `1`   | `CANCELLED` | Booking was cancelled                |
+| `2`   | `COMPLETED` | Stay is completed                    |
+
+---
+
+## Frontend Overview
+
+### Tech Stack
+
+| Library           | Purpose                        |
+| ----------------- | ------------------------------ |
+| React 18          | UI framework                   |
+| PrimeReact 10     | Component library              |
+| PrimeIcons 7      | Icon set                       |
+| React Router 6    | Client-side routing            |
+| Axios             | HTTP client                    |
+| Vite 5            | Build tool & dev server        |
 
 ### Reusable Components
 
-**`ReusableFilter.vue`** — JSON-config-driven filter bar. Each view declares a `filterConfig` array describing its filters (type: `text`, `dropdown`, or `daterange`). No filter UI code is repeated across modules.
+**`ReusableFilter`** — JSON-config-driven filter bar. Each page declares a `filterConfig` array; no filter UI is repeated across modules. Supports three field types:
 
-**`ReusableTable.vue`** — PrimeVue DataTable wrapper with:
+| Type        | Renders as                          |
+| ----------- | ----------------------------------- |
+| `text`      | InputText (triggers on Enter key)   |
+| `dropdown`  | PrimeReact Dropdown with clear icon |
+| `daterange` | Two Calendar pickers (From / To)    |
 
-- Loading overlay while data is fetching
-- Empty-state illustration when no records found
-- Integrated paginator (with rows-per-page selector)
-- Sort events forwarded to parent
-- Named template slots for custom cell rendering
-- Actions slot for per-row buttons
+**`ReusableTable`** — PrimeReact DataTable wrapper with lazy sort, lazy pagination, loading overlay, configurable empty-state message, and a per-row actions slot.
 
 ### Module Screens
 
-| Screen       | Filters                                      | Notable Features                                     |
-| ------------ | -------------------------------------------- | ---------------------------------------------------- |
-| **Users**    | Search (name/email/phone)                    | Sortable name, email, created date                   |
-| **Hotels**   | Name, State, City (cascades), Rating, Status | Star rating icons, Active/Inactive badge             |
-| **Bookings** | Guest, Hotel, Status, Date range             | Create booking dialog, Cancel action, Excel download |
-
----
-
-## Database Seed
-
-The seed script populates:
-
-- 8 Indian states
-- 16 cities
-- 10 sample users
-- 12 hotels (mix of 3–5 star, one inactive)
-- 12 bookings (mix of confirmed, cancelled, completed across past and future dates)
-
-```bash
-cd backend && npm run seed
-```
-
-> Re-running the seed script clears all existing data before inserting fresh records.
+| Screen       | Filters                                              | Special Features                                         |
+| ------------ | ---------------------------------------------------- | -------------------------------------------------------- |
+| **Users**    | Search (name / email / phone)                        | Sortable Name, Email, Created Date columns               |
+| **Hotels**   | Name search, State, City (cascades on state), Rating, Status | Star-icon rating, Active/Inactive badge           |
+| **Bookings** | Guest dropdown, Hotel dropdown, Status, Date range   | Create Booking dialog, Cancel action, Excel download     |

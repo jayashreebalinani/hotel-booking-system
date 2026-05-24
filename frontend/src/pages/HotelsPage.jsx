@@ -166,7 +166,12 @@ export default function HotelsPage() {
   return (
     <div>
       <Toast ref={toast} />
-      <h1 className="page-title">Hotels</h1>
+      <div className="page-header">
+        <div className="page-header-left">
+          <h1 className="page-title">Hotels</h1>
+          <p className="page-subtitle">Browse and filter available properties</p>
+        </div>
+      </div>
 
       <ReusableFilter
         filterConfig={filterConfig}
@@ -177,23 +182,17 @@ export default function HotelsPage() {
         onFieldChange={onFilterFieldChange}
       />
 
-      <div className="p-card p-component">
-        <div className="p-card-body">
-          <div className="p-card-content">
-            <ReusableTable
-              columns={columns}
-              data={hotels}
-              loading={loading}
-              total={pagination.total}
-              page={pagination.page}
-              limit={pagination.limit}
-              emptyMessage="No hotels found."
-              onPageChange={onPageChange}
-              onSortChange={onSortChange}
-            />
-          </div>
-        </div>
-      </div>
+      <ReusableTable
+        columns={columns}
+        data={hotels}
+        loading={loading}
+        total={pagination.total}
+        page={pagination.page}
+        limit={pagination.limit}
+        emptyMessage="No hotels found."
+        onPageChange={onPageChange}
+        onSortChange={onSortChange}
+      />
     </div>
   );
 }

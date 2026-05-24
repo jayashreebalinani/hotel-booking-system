@@ -12,7 +12,9 @@ export default function App() {
       <div className="app-wrapper">
         <nav className="app-nav">
           <div className="nav-brand">
-            <i className="pi pi-building" style={{ fontSize: '1.4rem', color: '#6366f1' }} />
+            <div className="nav-brand-icon">
+              <i className="pi pi-building" style={{ fontSize: '1.1rem', color: '#c7d2fe' }} />
+            </div>
             <span className="nav-title">Hotel Booking System</span>
           </div>
           <div className="nav-links">

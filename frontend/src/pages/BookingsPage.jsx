@@ -95,8 +95,18 @@ export default function BookingsPage() {
         sortBy: s.sortBy,
         sortOrder: s.sortOrder,
       };
-      if (f.checkInFrom) params.checkInFrom = f.checkInFrom.toISOString();
-      if (f.checkInTo) params.checkInTo = f.checkInTo.toISOString();
+      if (f.checkInFrom) {
+        params.checkInFrom = f.checkInFrom.toISOString();
+        if (f.checkInTo) {
+          params.checkInTo = f.checkInTo.toISOString();
+        } else {
+          const endOfDay = new Date(f.checkInFrom);
+          endOfDay.setHours(23, 59, 59, 999);
+          params.checkInTo = endOfDay.toISOString();
+        }
+      } else if (f.checkInTo) {
+        params.checkInTo = f.checkInTo.toISOString();
+      }
 
       const { data } = await fetchBookings(params);
       setBookings(data.data);
@@ -171,8 +181,18 @@ export default function BookingsPage() {
         sortBy: sort.sortBy,
         sortOrder: sort.sortOrder,
       };
-      if (filters.checkInFrom) params.checkInFrom = filters.checkInFrom.toISOString();
-      if (filters.checkInTo) params.checkInTo = filters.checkInTo.toISOString();
+      if (filters.checkInFrom) {
+        params.checkInFrom = filters.checkInFrom.toISOString();
+        if (filters.checkInTo) {
+          params.checkInTo = filters.checkInTo.toISOString();
+        } else {
+          const endOfDay = new Date(filters.checkInFrom);
+          endOfDay.setHours(23, 59, 59, 999);
+          params.checkInTo = endOfDay.toISOString();
+        }
+      } else if (filters.checkInTo) {
+        params.checkInTo = filters.checkInTo.toISOString();
+      }
       await downloadBookings(params);
       toast.current?.show({ severity: 'success', summary: 'Downloaded', detail: 'Bookings exported to Excel', life: 3000 });
     } catch {
@@ -303,6 +323,14 @@ export default function BookingsPage() {
     </div>
   );
 
+  // BUGFIX: after 9 pm the earliest valid check-in is tomorrow
+  const getMinCheckinDate = () => {
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (now.getHours() >= 21) d.setDate(d.getDate() + 1);
+    return d;
+  };
+
   // ─── Render ────────────────────────────────────────────────────────────────
 
   const createFooter = (
@@ -317,11 +345,14 @@ export default function BookingsPage() {
       <Toast ref={toast} />
 
       <div className="page-header">
-        <h1 className="page-title">Bookings</h1>
+        <div className="page-header-left">
+          <h1 className="page-title">Bookings</h1>
+          <p className="page-subtitle">Manage and track all hotel reservations</p>
+        </div>
         <div className="header-actions">
           <Button label="New Booking" icon="pi pi-plus" onClick={openCreateDialog} />
           <Button
-            label="Download"
+            label="Export"
             icon="pi pi-download"
             severity="secondary"
             outlined
@@ -339,24 +370,18 @@ export default function BookingsPage() {
         onClear={onClearFilters}
       />
 
-      <div className="p-card p-component">
-        <div className="p-card-body">
-          <div className="p-card-content">
-            <ReusableTable
-              columns={columns}
-              data={bookings}
-              loading={loading}
-              total={pagination.total}
-              page={pagination.page}
-              limit={pagination.limit}
-              emptyMessage="No bookings found."
-              onPageChange={onPageChange}
-              onSortChange={onSortChange}
-              actionsBody={actionsBody}
-            />
-          </div>
-        </div>
-      </div>
+      <ReusableTable
+        columns={columns}
+        data={bookings}
+        loading={loading}
+        total={pagination.total}
+        page={pagination.page}
+        limit={pagination.limit}
+        emptyMessage="No bookings found."
+        onPageChange={onPageChange}
+        onSortChange={onSortChange}
+        actionsBody={actionsBody}
+      />
 
       {/* ── Booking Detail Dialog ── */}
       <Dialog
@@ -406,6 +431,7 @@ export default function BookingsPage() {
               placeholder="Select user"
               filter
               className="w-full"
+              appendTo={document.body}
               onChange={(e) => setForm((prev) => ({ ...prev, userId: e.value }))}
             />
           </div>
@@ -419,6 +445,7 @@ export default function BookingsPage() {
               placeholder="Select hotel"
               filter
               className="w-full"
+              appendTo={document.body}
               onChange={(e) => setForm((prev) => ({ ...prev, hotelId: e.value }))}
             />
           </div>
@@ -428,9 +455,10 @@ export default function BookingsPage() {
               value={form.checkinDate}
               onChange={(e) => setForm((prev) => ({ ...prev, checkinDate: e.value }))}
               dateFormat="yy-mm-dd"
-              minDate={new Date()}
+              minDate={getMinCheckinDate()}
               showIcon
               className="w-full"
+              appendTo={document.body}
             />
           </div>
           <div className="form-field">

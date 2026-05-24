@@ -5,22 +5,6 @@ import { Calendar } from 'primereact/calendar';
 import { Button } from 'primereact/button';
 import { Card } from 'primereact/card';
 
-/**
- * ReusableFilter — JSON-config-driven filter bar.
- * Each module declares a filterConfig array; no filter UI is repeated.
- *
- * Config shape per item:
- *   { field, label, type: 'text'|'dropdown'|'daterange',
- *     placeholder?, optionsKey?, options?, optionLabel?, optionValue? }
- *
- * Props:
- *   filterConfig  - array of config objects
- *   optionsMap    - { [optionsKey]: [{label, value}] } for dynamic dropdown options
- *   value         - current filter values (for external reset)
- *   onApply       - (filters) => void
- *   onClear       - (emptyFilters) => void
- *   onFieldChange - (field, value) => void — fires on every field change (used for cascades)
- */
 export default function ReusableFilter({
   filterConfig = [],
   optionsMap = {},
@@ -81,7 +65,9 @@ export default function ReusableFilter({
           optionValue={config.optionValue || 'value'}
           placeholder={config.placeholder || 'All'}
           showClear
+          filter={options.length > 6}
           className="w-full"
+          appendTo={document.body}
           onChange={(e) => updateField(config.field, e.value ?? '')}
         />
       );
@@ -97,6 +83,7 @@ export default function ReusableFilter({
             dateFormat="yy-mm-dd"
             showIcon
             className="flex-1"
+            appendTo={document.body}
           />
           <span className="daterange-sep">to</span>
           <Calendar
@@ -106,6 +93,7 @@ export default function ReusableFilter({
             dateFormat="yy-mm-dd"
             showIcon
             className="flex-1"
+            appendTo={document.body}
           />
         </div>
       );
@@ -116,6 +104,10 @@ export default function ReusableFilter({
 
   return (
     <Card className="filter-card">
+      <div className="filter-section-header">
+        <i className="pi pi-sliders-h" />
+        <span>Filters</span>
+      </div>
       <div className="filter-grid">
         {filterConfig.map((config) => (
           <div
@@ -130,7 +122,7 @@ export default function ReusableFilter({
       <div className="filter-actions">
         <Button label="Apply Filters" icon="pi pi-search" onClick={applyFilters} />
         <Button
-          label="Clear Filters"
+          label="Clear"
           icon="pi pi-times"
           severity="secondary"
           outlined

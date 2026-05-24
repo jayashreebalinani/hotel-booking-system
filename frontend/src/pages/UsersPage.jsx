@@ -87,7 +87,12 @@ export default function UsersPage() {
   return (
     <div>
       <Toast ref={toast} />
-      <h1 className="page-title">Users</h1>
+      <div className="page-header">
+        <div className="page-header-left">
+          <h1 className="page-title">Users</h1>
+          <p className="page-subtitle">View and search registered guests</p>
+        </div>
+      </div>
 
       <ReusableFilter
         filterConfig={filterConfig}
@@ -96,23 +101,17 @@ export default function UsersPage() {
         onClear={onClearFilters}
       />
 
-      <div className="p-card p-component">
-        <div className="p-card-body">
-          <div className="p-card-content">
-            <ReusableTable
-              columns={columns}
-              data={users}
-              loading={loading}
-              total={pagination.total}
-              page={pagination.page}
-              limit={pagination.limit}
-              emptyMessage="No users found."
-              onPageChange={onPageChange}
-              onSortChange={onSortChange}
-            />
-          </div>
-        </div>
-      </div>
+      <ReusableTable
+        columns={columns}
+        data={users}
+        loading={loading}
+        total={pagination.total}
+        page={pagination.page}
+        limit={pagination.limit}
+        emptyMessage="No users found."
+        onPageChange={onPageChange}
+        onSortChange={onSortChange}
+      />
     </div>
   );
 }
