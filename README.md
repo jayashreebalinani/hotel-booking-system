@@ -22,13 +22,13 @@ A hotel booking admin panel built with Node.js, Express, MongoDB, React, and Pri
 
 ## Tech Stack
 
-| Layer     | Technology                                      |
-|-----------|-------------------------------------------------|
-| Backend   | Node.js 18+, Express 4, Mongoose 8, MongoDB    |
-| Frontend  | React 18, Vite 5, React Router 6, Axios        |
-| UI        | PrimeReact 10, PrimeIcons                      |
-| Export    | xlsx (server-side Excel generation)            |
-| Dev tools | Nodemon (backend), Vite HMR (frontend)         |
+| Layer     | Technology                                  |
+| --------- | ------------------------------------------- |
+| Backend   | Node.js 18+, Express 4, Mongoose 8, MongoDB |
+| Frontend  | React 18, Vite 5, React Router 6, Axios     |
+| UI        | PrimeReact 10, PrimeIcons                   |
+| Export    | xlsx (server-side Excel generation)         |
+| Dev tools | Nodemon (backend), Vite HMR (frontend)      |
 
 ---
 
@@ -98,11 +98,11 @@ hotel-booking-system/
 
 Make sure the following are installed before starting:
 
-| Tool       | Minimum Version | Notes                                      |
-|------------|-----------------|--------------------------------------------|
-| Node.js    | 18.x            | Download from [nodejs.org](https://nodejs.org) |
-| npm        | 9.x             | Comes with Node.js                         |
-| MongoDB    | 6.x             | Local install **or** a free MongoDB Atlas cluster |
+| Tool    | Minimum Version | Notes                                             |
+| ------- | --------------- | ------------------------------------------------- |
+| Node.js | 18.x            | Download from [nodejs.org](https://nodejs.org)    |
+| npm     | 9.x             | Comes with Node.js                                |
+| MongoDB | 6.x             | Local install **or** a free MongoDB Atlas cluster |
 
 To verify your versions:
 
@@ -141,7 +141,7 @@ Open `backend/.env` and set your MongoDB connection string (see [Environment Var
 ### 4. Install frontend dependencies
 
 ```bash
-cd ../frontend
+cd frontend
 npm install
 ```
 
@@ -168,6 +168,7 @@ NODE_ENV=development
 ```
 
 **Getting a MongoDB Atlas URI:**
+
 1. Create a free account at [mongodb.com/atlas](https://www.mongodb.com/cloud/atlas)
 2. Create a cluster → Connect → Drivers → copy the connection string
 3. Replace `<username>`, `<password>`, and the cluster subdomain in the URI
@@ -221,13 +222,13 @@ npm run preview   # preview the production build locally
 
 Running `npm run seed` from the `backend/` directory **clears all existing data** and inserts:
 
-| Collection | Count | Details                                                       |
-|------------|-------|---------------------------------------------------------------|
+| Collection | Count | Details                                                                    |
+| ---------- | ----- | -------------------------------------------------------------------------- |
 | States     | 8     | Maharashtra, Delhi, Karnataka, Tamil Nadu, Rajasthan, Goa, Gujarat, Kerala |
-| Cities     | 16    | 2 per state                                                   |
-| Users      | 10    | Indian names, emails, phone numbers                           |
-| Hotels     | 12    | Mix of 3–5 star ratings; 11 active, 1 inactive               |
-| Bookings   | 12    | Mix of Confirmed (future dates), Completed (past), Cancelled  |
+| Cities     | 16    | 2 per state                                                                |
+| Users      | 10    | Indian names, emails, phone numbers                                        |
+| Hotels     | 12    | Mix of 3–5 star ratings; 11 active, 1 inactive                             |
+| Bookings   | 12    | Mix of Confirmed (future dates), Completed (past), Cancelled               |
 
 ```bash
 cd backend
@@ -276,13 +277,13 @@ Returns a paginated list of users with optional search and sorting.
 
 **Query Parameters**
 
-| Parameter  | Type   | Default    | Description                              |
-|------------|--------|------------|------------------------------------------|
-| page       | number | 1          | Page number                              |
-| limit      | number | 10         | Records per page                         |
-| search     | string | —          | Case-insensitive match on name, email, or phone |
-| sortBy     | string | createdAt  | Field to sort by                         |
-| sortOrder  | string | desc       | `asc` or `desc`                          |
+| Parameter | Type   | Default   | Description                                     |
+| --------- | ------ | --------- | ----------------------------------------------- |
+| page      | number | 1         | Page number                                     |
+| limit     | number | 10        | Records per page                                |
+| search    | string | —         | Case-insensitive match on name, email, or phone |
+| sortBy    | string | createdAt | Field to sort by                                |
+| sortOrder | string | desc      | `asc` or `desc`                                 |
 
 **Example Request**
 
@@ -325,7 +326,7 @@ Returns a paginated list of hotels with optional filters.
 **Query Parameters**
 
 | Parameter | Type    | Default   | Description                                    |
-|-----------|---------|-----------|------------------------------------------------|
+| --------- | ------- | --------- | ---------------------------------------------- |
 | page      | number  | 1         | Page number                                    |
 | limit     | number  | 10        | Records per page                               |
 | search    | string  | —         | Case-insensitive match on hotel name           |
@@ -383,23 +384,23 @@ Pass `download=true` to export the entire filtered result set as an Excel file.
 
 **Query Parameters**
 
-| Parameter   | Type   | Default   | Description                                               |
-|-------------|--------|-----------|-----------------------------------------------------------|
-| page        | number | 1         | Page number (ignored when `download=true`)                |
-| limit       | number | 10        | Records per page (ignored when `download=true`)           |
-| userId      | string | —         | Filter by user `_id`                                      |
-| hotelId     | string | —         | Filter by hotel `_id`                                     |
-| status      | number | —         | `0` = Confirmed, `1` = Cancelled, `2` = Completed         |
-| checkInFrom | string | —         | ISO date string — start of check-in date range            |
-| checkInTo   | string | —         | ISO date string — end of check-in date range              |
-| sortBy      | string | createdAt | Field to sort by                                          |
-| sortOrder   | string | desc      | `asc` or `desc`                                           |
-| download    | boolean| false     | When `true`, returns an `.xlsx` file instead of JSON      |
+| Parameter   | Type    | Default   | Description                                          |
+| ----------- | ------- | --------- | ---------------------------------------------------- |
+| page        | number  | 1         | Page number (ignored when `download=true`)           |
+| limit       | number  | 10        | Records per page (ignored when `download=true`)      |
+| userId      | string  | —         | Filter by user `_id`                                 |
+| hotelId     | string  | —         | Filter by hotel `_id`                                |
+| status      | number  | —         | `0` = Confirmed, `1` = Cancelled, `2` = Completed    |
+| checkInFrom | string  | —         | ISO date string — start of check-in date range       |
+| checkInTo   | string  | —         | ISO date string — end of check-in date range         |
+| sortBy      | string  | createdAt | Field to sort by                                     |
+| sortOrder   | string  | desc      | `asc` or `desc`                                      |
+| download    | boolean | false     | When `true`, returns an `.xlsx` file instead of JSON |
 
 **Booking Status Values**
 
 | Value | Meaning   |
-|-------|-----------|
+| ----- | --------- |
 | 0     | Confirmed |
 | 1     | Cancelled |
 | 2     | Completed |
@@ -473,13 +474,13 @@ Creates a new booking with status `Confirmed`.
 }
 ```
 
-| Field        | Type   | Required | Description                        |
-|--------------|--------|----------|------------------------------------|
-| userId       | string | Yes      | Valid user `_id`                   |
-| hotelId      | string | Yes      | Valid hotel `_id`                  |
-| checkinDate  | string | Yes      | ISO date string (YYYY-MM-DD)       |
-| guestCount   | number | Yes      | Number of guests (≥ 1)             |
-| requirements | string | No       | Special requests                   |
+| Field        | Type   | Required | Description                  |
+| ------------ | ------ | -------- | ---------------------------- |
+| userId       | string | Yes      | Valid user `_id`             |
+| hotelId      | string | Yes      | Valid hotel `_id`            |
+| checkinDate  | string | Yes      | ISO date string (YYYY-MM-DD) |
+| guestCount   | number | Yes      | Number of guests (≥ 1)       |
+| requirements | string | No       | Special requests             |
 
 **Business Rules**
 
@@ -496,8 +497,17 @@ Creates a new booking with status `Confirmed`.
   "message": "Booking created successfully",
   "data": {
     "_id": "64a1b2c3d4e5f6a7b8c9d0e3",
-    "userId": { "name": "John Doe", "email": "john.doe@example.com", "phone": "9876543210" },
-    "hotelId": { "name": "The Grand Mumbai", "location": "Marine Lines", "city": "Mumbai", "state": "Maharashtra" },
+    "userId": {
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "phone": "9876543210"
+    },
+    "hotelId": {
+      "name": "The Grand Mumbai",
+      "location": "Marine Lines",
+      "city": "Mumbai",
+      "state": "Maharashtra"
+    },
     "checkInDate": "2025-06-15T00:00:00.000Z",
     "numberOfGuests": 2,
     "status": 0,
@@ -509,14 +519,14 @@ Creates a new booking with status `Confirmed`.
 
 **Error Responses**
 
-| HTTP Status | Condition                                         |
-|-------------|---------------------------------------------------|
-| 400         | Missing required fields                           |
-| 400         | Check-in date is in the past                      |
-| 400         | Past 9 PM — cannot book for tomorrow              |
-| 400         | Duplicate active booking exists                   |
-| 404         | User not found                                    |
-| 404         | Hotel not found or inactive                       |
+| HTTP Status | Condition                            |
+| ----------- | ------------------------------------ |
+| 400         | Missing required fields              |
+| 400         | Check-in date is in the past         |
+| 400         | Past 9 PM — cannot book for tomorrow |
+| 400         | Duplicate active booking exists      |
+| 404         | User not found                       |
+| 404         | Hotel not found or inactive          |
 
 ---
 
@@ -526,9 +536,9 @@ Cancels a confirmed booking. Only bookings with status `0` (Confirmed) can be ca
 
 **URL Parameter**
 
-| Parameter | Type   | Description        |
-|-----------|--------|--------------------|
-| bookingId | string | Booking `_id`      |
+| Parameter | Type   | Description   |
+| --------- | ------ | ------------- |
+| bookingId | string | Booking `_id` |
 
 **Success Response (200)**
 
@@ -546,10 +556,10 @@ Cancels a confirmed booking. Only bookings with status `0` (Confirmed) can be ca
 
 **Error Responses**
 
-| HTTP Status | Condition                                      |
-|-------------|------------------------------------------------|
-| 400         | Booking is already cancelled or completed      |
-| 404         | Booking not found                              |
+| HTTP Status | Condition                                 |
+| ----------- | ----------------------------------------- |
+| 400         | Booking is already cancelled or completed |
+| 404         | Booking not found                         |
 
 ---
 
@@ -597,7 +607,7 @@ Returns all cities, optionally filtered by state. Used for the cascading city dr
 **Query Parameters**
 
 | Parameter | Type   | Description                                    |
-|-----------|--------|------------------------------------------------|
+| --------- | ------ | ---------------------------------------------- |
 | state     | string | Filter cities by state name (e.g. `Karnataka`) |
 
 **Example Request**
